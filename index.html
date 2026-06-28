@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DP Digital — Grafički dizajn duo</title>
+    <meta name="description" content="DP Digital je grafički dizajn duo koji stvara vizuale za sportske događaje, logotipe, dresove i social media sadržaj.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/DP DIGITAL.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Syne', 'sans-serif'],
+                        body:    ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'dp-black':  '#0a0a0a',
+                        'dp-surf':   '#111111',
+                        'dp-card':   '#161616',
+                        'dp-border': '#222222',
+                        'dp-muted':  '#444444',
+                        'dp-sec':    '#888888',
+                        'dp-pri':    '#f5f5f5',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ---- Scroll reveal ---- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .d1 { transition-delay: 0.10s; }
+        .d2 { transition-delay: 0.20s; }
+        .d3 { transition-delay: 0.30s; }
+        .d4 { transition-delay: 0.40s; }
+        .d5 { transition-delay: 0.50s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+
+        /* ---- Text gradient ---- */
+        .grad {
+            background: linear-gradient(140deg, #ffffff 20%, #555555 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ---- Header ---- */
+        #header {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 100;
+            transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+        #header.scrolled {
+            background: rgba(10,10,10,0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-color: #1a1a1a;
+        }
+
+        /* ---- Nav links ---- */
+        .nav-link {
+            position: relative;
+            color: #666666;
+            font-size: 0.8125rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -3px; left: 0;
+            width: 0; height: 1px;
+            background: #ffffff;
+            transition: width 0.25s ease;
+        }
+        .nav-link:hover { color: #ffffff; }
+        .nav-link:hover::after { width: 100%; }
+
+        /* ---- Buttons ---- */
+        .btn-pri {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: #ffffff; color: #0a0a0a;
+            font-weight: 600; font-size: 0.8125rem;
+            letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 0.875rem 1.75rem;
+            transition: background 0.2s, transform 0.2s;
+            white-space: nowrap;
+        }
+        .btn-pri:hover { background: #d4d4d4; transform: translateY(-2px); }
+
+        .btn-out {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            border: 1px solid #3a3a3a; color: #f5f5f5;
+            font-weight: 500; font-size: 0.8125rem;
+            letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 0.875rem 1.75rem;
+            transition: border-color 0.2s, background 0.2s, transform 0.2s;
+            white-space: nowrap;
+        }
+        .btn-out:hover { border-color: #ffffff; background: rgba(255,255,255,0.04); transform: translateY(-2px); }
+
+        /* ---- Section label ---- */
+        .sec-label {
+            font-size: 0.6875rem;
+            letter-spacing: 0.22em;
+            color: #333333;
+            text-transform: uppercase;
+        }
+
+        /* ---- Service cards ---- */
+        .svc-card {
+            background: #111111;
+            border: 1px solid #1e1e1e;
+            transition: border-color 0.3s, background 0.3s, transform 0.3s;
+        }
+        .svc-card:hover {
+            border-color: #3a3a3a;
+            background: #161616;
+            transform: translateY(-5px);
+        }
+
+        /* ---- Portfolio grid ---- */
+        .port-card {
+            position: relative;
+            overflow: hidden;
+            background: #111111;
+            border: 1px solid #1a1a1a;
+            aspect-ratio: 1;
+        }
+        .port-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+        .port-card:hover img { transform: scale(1.07); }
+        .port-card .ovl {
+            position: absolute; inset: 0;
+            background: rgba(0,0,0,0.78);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 1.25rem; text-align: center;
+        }
+        .port-card:hover .ovl { opacity: 1; }
+
+        /* ---- Filter buttons ---- */
+        .filter-btn {
+            border: 1px solid #222222;
+            color: #555555;
+            padding: 0.5rem 1.1rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover,
+        .filter-btn.active { color: #ffffff; border-color: #ffffff; background: rgba(255,255,255,0.04); }
+
+        /* ---- Client items ---- */
+        .client-item {
+            border: 1px solid #1a1a1a;
+            color: #3a3a3a;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .client-item:hover { color: #aaaaaa; border-color: #333333; }
+
+        /* ---- Contact links ---- */
+        .ctc-link {
+            display: flex; align-items: center; gap: 1rem;
+            padding: 1.1rem 0;
+            border-bottom: 1px solid #1a1a1a;
+            color: #777777;
+            transition: color 0.2s;
+            font-size: 0.9375rem;
+        }
+        .ctc-link:hover { color: #f5f5f5; }
+        .ctc-link:last-child { border-bottom: none; }
+
+        /* ---- Form ---- */
+        .form-field {
+            width: 100%;
+            background: transparent;
+            border: 1px solid #222222;
+            padding: 0.875rem 1rem;
+            color: #f5f5f5;
+            font-size: 0.875rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-field::placeholder { color: #3a3a3a; }
+        .form-field:focus { border-color: #555555; }
+        select.form-field { background-color: #161616; cursor: pointer; }
+        select.form-field option { background: #161616; }
+
+        /* ---- Scrollbar ---- */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #2a2a2a; }
+
+        /* Hero background grid */
+        .hero-grid {
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+
+        /* ---- Mobile hamburger ---- */
+        #mobile-menu { display: none; }
+        #mobile-menu.open { display: block; }
+
+        /* ---- Portfolio hidden ---- */
+        .port-item.hidden-item { display: none; }
+
+        /* ================================================================
+           HERO VISUAL — animated design compass
+        ================================================================ */
+        .hero-visual {
+            position: absolute;
+            right: -160px;
+            top: 50%;
+            transform: translateY(-52%);
+            width: 580px;
+            height: 580px;
+            pointer-events: none;
+            z-index: 1;
+            display: none;
+            opacity: 0.82;
+        }
+        @media (min-width: 1280px) { .hero-visual { display: block; } }
+        @media (min-width: 1536px) { .hero-visual { right: -60px; } }
+
+        /* All SVG ring groups share this so CSS transforms work correctly */
+        .hv-ring {
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        /* Keyframes */
+        @keyframes hv-cw  { to { transform: rotate( 360deg); } }
+        @keyframes hv-ccw { to { transform: rotate(-360deg); } }
+
+        @keyframes hv-pulse {
+            0%,100% { transform: scale(1);    opacity: 0.10; }
+            50%      { transform: scale(1.55); opacity: 0.22; }
+        }
+        .hv-core-g {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: hv-pulse 3.5s ease-in-out infinite;
+        }
+
+        @keyframes hv-float-p {
+            0%   { transform: translateY(0);     opacity: 0;    }
+            12%  { opacity: 0.9; }
+            85%  { opacity: 0.35; }
+            100% { transform: translateY(-90px); opacity: 0;    }
+        }
+        .hv-p {
+            position: absolute;
+            width: 3px; height: 3px;
+            border-radius: 50%;
+            background: #4ECDB4;
+            animation: hv-float-p 5s ease-out infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-visual { display: none; }
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+<!-- ================================================================
+     HEADER
+================================================================ -->
+<header id="header">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10">
+        <div class="flex items-center justify-between h-[72px]">
+
+            <!-- Logo -->
+            <a href="#hero" class="flex-shrink-0">
+                <img src="images/DP DIGITAL.png" alt="DP Digital logo" class="h-10 w-auto" loading="eager">
+            </a>
+
+            <!-- Desktop nav -->
+            <nav class="hidden md:flex items-center gap-8" aria-label="Glavna navigacija">
+                <a href="#o-nama"   class="nav-link">O nama</a>
+                <a href="#usluge"   class="nav-link">Usluge</a>
+                <a href="#radovi"   class="nav-link">Radovi</a>
+                <a href="#klijenti" class="nav-link">Klijenti</a>
+                <a href="#kontakt"  class="nav-link">Kontakt</a>
+            </nav>
+
+            <!-- Desktop CTA -->
+            <a href="#kontakt" class="hidden md:inline-flex btn-pri">
+                Kontaktirajte nas
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 7h10M7.5 3l4.5 4-4.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+
+            <!-- Mobile hamburger -->
+            <button id="hamburger" aria-label="Otvori meni" aria-expanded="false"
+                    class="md:hidden flex flex-col justify-center gap-[5px] w-10 h-10 -mr-1">
+                <span class="block w-6 h-[1.5px] bg-white transition-all origin-center" id="hb1"></span>
+                <span class="block w-6 h-[1.5px] bg-white transition-all" id="hb2"></span>
+                <span class="block w-4 h-[1.5px] bg-white transition-all origin-right" id="hb3"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden border-t border-[#1a1a1a]"
+         style="background: rgba(10,10,10,0.98); backdrop-filter: blur(12px);">
+        <nav class="max-w-7xl mx-auto px-5 py-8 flex flex-col gap-6" aria-label="Mobilna navigacija">
+            <a href="#o-nama"   class="nav-link text-base" onclick="closeMobileMenu()">O nama</a>
+            <a href="#usluge"   class="nav-link text-base" onclick="closeMobileMenu()">Usluge</a>
+            <a href="#radovi"   class="nav-link text-base" onclick="closeMobileMenu()">Radovi</a>
+            <a href="#klijenti" class="nav-link text-base" onclick="closeMobileMenu()">Klijenti</a>
+            <a href="#kontakt"  class="nav-link text-base" onclick="closeMobileMenu()">Kontakt</a>
+            <div class="pt-2">
+                <a href="#kontakt" class="btn-pri self-start" onclick="closeMobileMenu()">
+                    Kontaktirajte nas
+                </a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section id="hero"
+         class="relative min-h-screen flex items-center justify-center hero-grid"
+         style="background-color: #0a0a0a;">
+
+    <!-- Radial glow -->
+    <div class="absolute inset-0 pointer-events-none"
+         style="background: radial-gradient(ellipse 70% 60% at 50% 55%, rgba(50,50,50,0.35) 0%, transparent 70%);">
+    </div>
+
+    <!-- ===== ANIMATED DESIGN COMPASS ===== -->
+    <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 580 580" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+            <defs>
+                <linearGradient id="hv-g1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%"   stop-color="#4ECDB4"/>
+                    <stop offset="100%" stop-color="#1D8F6E"/>
+                </linearGradient>
+                <linearGradient id="hv-g2" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0%"   stop-color="#4ECDB4" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#0D5C46" stop-opacity="0.3"/>
+                </linearGradient>
+                <!-- Glow filters -->
+                <filter id="hv-glow-sm" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/>
+                    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="hv-glow-lg" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
+                    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <!-- Central ambient glow -->
+                <radialGradient id="hv-amb" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%"   stop-color="#4ECDB4" stop-opacity="0.18"/>
+                    <stop offset="65%"  stop-color="#1D8F6E" stop-opacity="0.06"/>
+                    <stop offset="100%" stop-color="#4ECDB4" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+
+            <!-- Ambient background glow -->
+            <circle cx="290" cy="290" r="260" fill="url(#hv-amb)"/>
+
+            <!-- ── RING 1: outermost, slow CW, dashed ── -->
+            <g class="hv-ring" style="animation:hv-cw 100s linear infinite">
+                <circle cx="290" cy="290" r="272" stroke="#2BA88A" stroke-width="1"
+                        stroke-dasharray="5 22" opacity="0.28"/>
+                <rect x="284" y="13"  width="12" height="20" rx="6" fill="#4ECDB4" opacity="0.6"/>
+                <rect x="284" y="547" width="12" height="20" rx="6" fill="#4ECDB4" opacity="0.6"/>
+                <rect x="13"  y="284" width="20" height="12" rx="6" fill="#4ECDB4" opacity="0.6"/>
+                <rect x="547" y="284" width="20" height="12" rx="6" fill="#4ECDB4" opacity="0.6"/>
+            </g>
+
+            <!-- ── RING 2: medium, CCW, Bezier anchor diamonds ── -->
+            <g class="hv-ring" style="animation:hv-ccw 65s linear infinite">
+                <circle cx="290" cy="290" r="210" stroke="#2BA88A" stroke-width="1"
+                        stroke-dasharray="3 15" opacity="0.22"/>
+                <g transform="translate(290,80)  rotate(45)"><rect x="-9" y="-9" width="18" height="18" rx="2" stroke="#4ECDB4" stroke-width="1.5" opacity="0.8"/></g>
+                <g transform="translate(500,290) rotate(45)"><rect x="-9" y="-9" width="18" height="18" rx="2" stroke="#4ECDB4" stroke-width="1.5" opacity="0.8"/></g>
+                <g transform="translate(290,500) rotate(45)"><rect x="-9" y="-9" width="18" height="18" rx="2" stroke="#4ECDB4" stroke-width="1.5" opacity="0.8"/></g>
+                <g transform="translate(80,290)  rotate(45)"><rect x="-9" y="-9" width="18" height="18" rx="2" stroke="#4ECDB4" stroke-width="1.5" opacity="0.8"/></g>
+            </g>
+
+            <!-- ── RING 3: inner ring, CW ── -->
+            <g class="hv-ring" style="animation:hv-cw 40s linear infinite">
+                <circle cx="290" cy="290" r="140" stroke="#2BA88A" stroke-width="1"
+                        stroke-dasharray="10 10" opacity="0.18"/>
+                <circle cx="290" cy="150" r="3.5" fill="#4ECDB4" opacity="0.65"/>
+                <circle cx="430" cy="290" r="3.5" fill="#4ECDB4" opacity="0.65"/>
+                <circle cx="290" cy="430" r="3.5" fill="#4ECDB4" opacity="0.65"/>
+                <circle cx="150" cy="290" r="3.5" fill="#4ECDB4" opacity="0.65"/>
+            </g>
+
+            <!-- ── SCANNER ARC 1: fast CW (main radar sweep) ── -->
+            <g class="hv-ring" style="animation:hv-cw 4.5s linear infinite">
+                <circle cx="290" cy="290" r="272" stroke="url(#hv-g1)" stroke-width="3"
+                        stroke-dasharray="90 1619" stroke-linecap="round" opacity="0.95"/>
+            </g>
+
+            <!-- ── SCANNER ARC 2: medium CCW sweep ── -->
+            <g class="hv-ring" style="animation:hv-ccw 7s linear infinite">
+                <circle cx="290" cy="290" r="210" stroke="#4ECDB4" stroke-width="2"
+                        stroke-dasharray="55 1265" stroke-linecap="round" opacity="0.75"/>
+            </g>
+
+            <!-- ── Crosshair guide lines ── -->
+            <line x1="290" y1="148" x2="290" y2="432" stroke="#2BA88A" stroke-width="0.8" opacity="0.16" stroke-dasharray="3 7"/>
+            <line x1="148" y1="290" x2="432" y2="290" stroke="#2BA88A" stroke-width="0.8" opacity="0.16" stroke-dasharray="3 7"/>
+            <line x1="190" y1="190" x2="390" y2="390" stroke="#2BA88A" stroke-width="0.5" opacity="0.10"/>
+            <line x1="390" y1="190" x2="190" y2="390" stroke="#2BA88A" stroke-width="0.5" opacity="0.10"/>
+
+            <!-- ── Innermost circle ── -->
+            <circle cx="290" cy="290" r="70" stroke="#2BA88A" stroke-width="1" opacity="0.15"/>
+
+            <!-- ── Center core (pulsing) ── -->
+            <g class="hv-core-g">
+                <circle cx="290" cy="290" r="26" fill="#4ECDB4" opacity="0.12"/>
+                <circle cx="290" cy="290" r="26" stroke="#4ECDB4" stroke-width="1.5" opacity="0.5"/>
+            </g>
+            <!-- Center dot -->
+            <circle cx="290" cy="290" r="4.5" fill="#4ECDB4" opacity="0.95"/>
+        </svg>
+
+        <!-- Floating particle dots -->
+        <span class="hv-p" style="left:36%;top:58%;animation-delay:0s"></span>
+        <span class="hv-p" style="left:61%;top:64%;animation-delay:1.6s"></span>
+        <span class="hv-p" style="left:27%;top:44%;animation-delay:3.2s"></span>
+        <span class="hv-p" style="left:70%;top:36%;animation-delay:0.9s"></span>
+        <span class="hv-p" style="left:52%;top:74%;animation-delay:2.3s"></span>
+        <span class="hv-p" style="left:44%;top:30%;animation-delay:4.1s"></span>
+    </div>
+
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-5 lg:px-10 text-center pt-24 pb-32">
+
+        <p class="sec-label mb-10 reveal">Grafički dizajn duo &nbsp;·&nbsp; Crna Gora</p>
+
+        <h1 class="font-heading font-extrabold leading-none tracking-tighter reveal d1"
+            style="font-size: clamp(3.25rem, 18vw, 13rem); line-height: 0.9;">
+            <span class="block text-white">DP</span>
+            <span class="block grad">Digital</span>
+        </h1>
+
+        <p class="mt-8 reveal d2 text-dp-sec"
+           style="font-family:'Syne',sans-serif; font-size:clamp(1.1rem,2.5vw,1.5rem); letter-spacing:0.04em; font-weight:400;">
+            Dizajn koji govori za sebe.
+        </p>
+
+        <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 reveal d3">
+            <a href="#radovi" class="btn-pri">
+                Pogledajte naše radove
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 7h10M7.5 3l4.5 4-4.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <a href="#kontakt" class="btn-out">Sarađujmo</a>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 reveal d4"
+             aria-hidden="true">
+            <span class="text-[10px] text-dp-muted tracking-[0.22em] uppercase">Skrolujte</span>
+            <div class="w-px h-10 bg-gradient-to-b from-[#333] to-transparent"></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     O NAMA
+================================================================ -->
+<section id="o-nama" class="py-24 lg:py-36">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10">
+        <div class="grid lg:grid-cols-2 gap-16 lg:gap-28 items-center">
+
+            <!-- Text column -->
+            <div>
+                <p class="sec-label mb-5 reveal">01 / O nama</p>
+
+                <h2 class="font-heading font-bold leading-tight mb-8 reveal d1"
+                    style="font-size:clamp(2.25rem,5vw,3.75rem);">
+                    Dva dizajnera.<br>Jedna vizija.
+                </h2>
+
+                <div class="space-y-5 text-dp-sec text-[0.9375rem] leading-[1.75] reveal d2">
+                    <p>
+                        DP Digital su <strong class="text-dp-pri font-medium">Deni Popović</strong> i
+                        <strong class="text-dp-pri font-medium">Danilo Pejanović</strong> —
+                        grafički dizajn duo iz Crne Gore koji spaja strast prema sportu
+                        i vizuelnoj komunikaciji.
+                    </p>
+                    <p>
+                        Specijalizovani smo za kreiranje snažnih vizualnih identiteta koji se pamte
+                        — od dresova koje igrači nose s ponosom, do logotipa koji odmah prepoznajete,
+                        i social media sadržaja koji zaustavlja skrolovanje.
+                    </p>
+                    <p>
+                        Naš pristup je jednostavan: razumijemo vaše potrebe, potapamo se u vašu priču
+                        i isporučujemo dizajn koji ne samo da izgleda dobro, već i funkcioniše.
+                    </p>
+                </div>
+
+                <!-- Stats -->
+                <div class="mt-12 flex gap-12 reveal d3">
+                    <div>
+                        <p class="font-heading font-bold text-white" style="font-size:2.75rem; line-height:1;">5+</p>
+                        <p class="text-dp-sec text-sm mt-2">Godina iskustva</p>
+                    </div>
+                    <div>
+                        <p class="font-heading font-bold text-white" style="font-size:2.75rem; line-height:1;">8+</p>
+                        <p class="text-dp-sec text-sm mt-2">Saradnji</p>
+                    </div>
+                    <div>
+                        <p class="font-heading font-bold text-white" style="font-size:2.75rem; line-height:1;">50+</p>
+                        <p class="text-dp-sec text-sm mt-2">Završenih projekata</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual column — two member cards -->
+            <div class="grid grid-cols-2 gap-3 reveal d2">
+                <!-- Deni -->
+                <div class="bg-dp-card border border-dp-border p-7 flex flex-col justify-end" style="aspect-ratio:1;">
+                    <div class="w-8 h-px bg-white mb-5"></div>
+                    <p class="font-heading font-bold text-white text-2xl">Deni</p>
+                    <p class="text-dp-sec text-sm">Popović</p>
+                    <p class="text-dp-muted text-xs mt-3 font-mono">+382 67 126 612</p>
+                </div>
+
+                <!-- decorative block top-right -->
+                <div class="bg-[#0e0e0e] border border-dp-border flex items-center justify-center" style="aspect-ratio:1;">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                        <rect x="4" y="4" width="32" height="32" stroke="#2a2a2a" stroke-width="1"/>
+                        <rect x="11" y="11" width="18" height="18" stroke="#2a2a2a" stroke-width="1"/>
+                        <circle cx="20" cy="20" r="3" stroke="#3a3a3a" stroke-width="1"/>
+                    </svg>
+                </div>
+
+                <!-- decorative block bottom-left -->
+                <div class="bg-[#0e0e0e] border border-dp-border flex items-center justify-center" style="aspect-ratio:1;">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                        <path d="M4 20h32M20 4v32" stroke="#2a2a2a" stroke-width="1"/>
+                        <circle cx="20" cy="20" r="10" stroke="#2a2a2a" stroke-width="1"/>
+                        <circle cx="20" cy="20" r="4" stroke="#3a3a3a" stroke-width="1"/>
+                    </svg>
+                </div>
+
+                <!-- Danilo -->
+                <div class="bg-dp-card border border-dp-border p-7 flex flex-col justify-end" style="aspect-ratio:1;">
+                    <div class="w-8 h-px bg-white mb-5"></div>
+                    <p class="font-heading font-bold text-white text-2xl">Danilo</p>
+                    <p class="text-dp-sec text-sm">Pejanović</p>
+                    <p class="text-dp-muted text-xs mt-3 font-mono">+382 69 018 201</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     USLUGE
+================================================================ -->
+<section id="usluge" class="py-24 lg:py-36 border-t border-dp-border">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10">
+
+        <div class="mb-14">
+            <p class="sec-label mb-5 reveal">02 / Šta radimo</p>
+            <h2 class="font-heading font-bold leading-tight reveal d1"
+                style="font-size:clamp(2.25rem,5vw,3.75rem);">Naše usluge</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
+
+            <!-- 1. Vizuali za sport -->
+            <article class="svc-card p-8 reveal">
+                <div class="mb-7">
+                    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+                        <circle cx="13" cy="13" r="11" stroke="#f5f5f5" stroke-width="1.4"/>
+                        <path d="M13 5.5C13 5.5 9.5 9 9.5 13S13 20.5 13 20.5M13 5.5C13 5.5 16.5 9 16.5 13S13 20.5 13 20.5M5.5 10.5h15M5.5 15.5h15"
+                              stroke="#f5f5f5" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="font-heading font-semibold text-white text-[1.1rem] mb-3">Vizuali za sport</h3>
+                <p class="text-dp-sec text-sm leading-relaxed">
+                    Grafike i vizuali za sportske događaje, lige i turnire koji privlače pažnju i stvaraju atmosferu.
+                </p>
+            </article>
+
+            <!-- 2. Brending i logotipi -->
+            <article class="svc-card p-8 reveal d1">
+                <div class="mb-7">
+                    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+                        <path d="M3.5 22.5L12.5 3.5L21.5 22.5" stroke="#f5f5f5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6.5 16.5h13" stroke="#f5f5f5" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="font-heading font-semibold text-white text-[1.1rem] mb-3">Brending i logotipi</h3>
+                <p class="text-dp-sec text-sm leading-relaxed">
+                    Dizajniramo logotipe i vizuelne identitete koji se pamte — od prvog crteža do finalnog brenda.
+                </p>
+            </article>
+
+            <!-- 3. Dizajn dresova -->
+            <article class="svc-card p-8 reveal d2">
+                <div class="mb-7">
+                    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+                        <path d="M3.5 7.5L9 4h8l5.5 3.5-2.5 3.5V22H6V11L3.5 7.5z"
+                              stroke="#f5f5f5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 4c0 2 1 3.5 4 3.5S18 6 18 4" stroke="#f5f5f5" stroke-width="1.4"/>
+                    </svg>
+                </div>
+                <h3 class="font-heading font-semibold text-white text-[1.1rem] mb-3">Dizajn dresova</h3>
+                <p class="text-dp-sec text-sm leading-relaxed">
+                    Sportska oprema koja izgleda profesionalno — od futsalskih dresova do košarkaških uniformi.
+                </p>
+            </article>
+
+            <!-- 4. Social media -->
+            <article class="svc-card p-8 reveal d1">
+                <div class="mb-7">
+                    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+                        <rect x="2.5" y="2.5" width="21" height="21" rx="5" stroke="#f5f5f5" stroke-width="1.4"/>
+                        <circle cx="13" cy="13" r="4.5" stroke="#f5f5f5" stroke-width="1.4"/>
+                        <circle cx="19.5" cy="6.5" r="1.5" fill="#f5f5f5"/>
+                    </svg>
+                </div>
+                <h3 class="font-heading font-semibold text-white text-[1.1rem] mb-3">Social media content</h3>
+                <p class="text-dp-sec text-sm leading-relaxed">
+                    Objave, storie i karuseli koji izgledaju konzistentno i profesionalno — sadržaj koji privlači pratioce.
+                </p>
+            </article>
+
+            <!-- 5. Web dizajn -->
+            <article class="svc-card p-8 reveal d2">
+                <div class="mb-7">
+                    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+                        <rect x="2.5" y="4" width="21" height="18" rx="2" stroke="#f5f5f5" stroke-width="1.4"/>
+                        <path d="M2.5 9.5h21" stroke="#f5f5f5" stroke-width="1.4"/>
+                        <circle cx="6.5" cy="6.75" r="1" fill="#f5f5f5"/>
+                        <circle cx="10" cy="6.75" r="1" fill="#f5f5f5"/>
+                    </svg>
+                </div>
+                <h3 class="font-heading font-semibold text-white text-[1.1rem] mb-3">Web dizajn</h3>
+                <p class="text-dp-sec text-sm leading-relaxed">
+                    Dizajniramo web stranice koje nisu samo lijepe već i funkcionalne — prilagođene svakom uređaju.
+                </p>
+            </article>
+
+            <!-- 6. Vaš projekat -->
+            <article class="svc-card p-8 border-dashed reveal d3" style="border-style: dashed;">
+                <div class="mb-7">
+                    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+                        <circle cx="13" cy="13" r="11" stroke="#444" stroke-width="1.4" stroke-dasharray="4 3"/>
+                        <path d="M13 8.5v9M8.5 13h9" stroke="#444" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="font-heading font-semibold text-dp-sec text-[1.1rem] mb-3">Vaš projekat</h3>
+                <p class="text-dp-muted text-sm leading-relaxed">
+                    Imate poseban zahtjev? Volimo izazovne projekte koji izlaze iz okvira — kontaktirajte nas.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     PORTFOLIO / RADOVI
+================================================================ -->
+<section id="radovi" class="py-24 lg:py-36 border-t border-dp-border">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10">
+
+        <div class="mb-12">
+            <p class="sec-label mb-5 reveal">03 / Radovi</p>
+            <h2 class="font-heading font-bold leading-tight mb-8 reveal d1"
+                style="font-size:clamp(2.25rem,5vw,3.75rem);">Naš portfolio</h2>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap gap-2 reveal d2" role="group" aria-label="Filtriraj radove">
+                <button class="filter-btn active" data-filter="all">Svi radovi</button>
+                <button class="filter-btn" data-filter="logo">Logotipi</button>
+                <button class="filter-btn" data-filter="sport">Sport &amp; Dresovi</button>
+                <button class="filter-btn" data-filter="social">Social media</button>
+            </div>
+        </div>
+
+        <!-- Grid -->
+        <div id="port-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 lg:gap-3">
+
+            <!-- ===== LOGOTIPI ===== -->
+
+            <div class="port-item reveal"    data-cat="logo">
+                <div class="port-card">
+                    <img src="images/1. KMF Titograd.png" alt="KMF Titograd logotip" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">KMF Titograd</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Logotip</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal d1" data-cat="logo">
+                <div class="port-card">
+                    <img src="images/bestwood logo.png" alt="Bestwood logotip" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">Bestwood</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Logotip &amp; identitet</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal d2" data-cat="logo">
+                <div class="port-card">
+                    <img src="images/KMF St. Dom.png" alt="KMF Studentski dom logotip" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">KMF St. Dom</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Logotip</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal d3" data-cat="logo">
+                <div class="port-card">
+                    <img src="images/Logo CZŠavnik.png" alt="CZ Šavnik logotip" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">CZ Šavnik</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Logotip</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal"    data-cat="logo">
+                <div class="port-card">
+                    <img src="images/Marvel novi logo.png" alt="Marvel novi logo dizajn" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">Marvel</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Logo redesajn</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal d1" data-cat="logo">
+                <div class="port-card">
+                    <img src="images/Novi logo prosvjete.png" alt="Novi logo Prosvjete" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">Prosvjeta</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Logo redesajn</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SPORT & DRESOVI ===== -->
+
+            <div class="port-item reveal d2" data-cat="sport">
+                <div class="port-card">
+                    <img src="images/AC Milan 06-07.png" alt="AC Milan dres dizajn sezona 06/07" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">AC Milan 06/07</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Dres dizajn</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal d3" data-cat="sport">
+                <div class="port-card">
+                    <img src="images/D. Beckham - England.png" alt="David Beckham England sportski vizual" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">D. Beckham</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Sportski vizual</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal"    data-cat="sport">
+                <div class="port-card">
+                    <img src="images/Drogba - Chelsea.png" alt="Drogba Chelsea sportski vizual" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">Drogba</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Sportski vizual</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal d1" data-cat="sport">
+                <div class="port-card">
+                    <img src="images/Man City.png" alt="Man City sportski vizual" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">Man City</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Sportski vizual</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal d2" data-cat="sport">
+                <div class="port-card">
+                    <img src="images/Real Madrid 06-07.png" alt="Real Madrid dres dizajn sezona 06/07" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">Real Madrid 06/07</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Dres dizajn</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SOCIAL MEDIA ===== -->
+
+            <div class="port-item reveal d3" data-cat="social">
+                <div class="port-card">
+                    <img src="images/Carousel 4 objave.png" alt="Social media karusel — 4 objave" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">Karusel objave</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Social media</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal"    data-cat="social">
+                <div class="port-card">
+                    <img src="images/Karusel objava 3 posta.jpg" alt="Karusel objave — 3 posta" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">Karusel — 3 posta</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Social media</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal d1" data-cat="social">
+                <div class="port-card">
+                    <img src="images/Karusel za ponudu liga.jpg" alt="Social media karusel ponuda liga" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">Ponuda liga</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Social media</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal d2" data-cat="social">
+                <div class="port-card">
+                    <img src="images/Marvel objava.png" alt="Marvel social media objava" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">Marvel objava</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Social media</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal d3" data-cat="social">
+                <div class="port-card">
+                    <img src="images/Objava s.Perović.png" alt="Sportska objava — S. Perović" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">S. Perović</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Social media</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item reveal d1" data-cat="social">
+                <div class="port-card">
+                    <img src="images/Studentska futsal liga.jpg" alt="Studentska futsal liga vizual" loading="lazy">
+                    <div class="ovl">
+                        <p class="font-heading font-semibold text-white text-xs uppercase tracking-widest">Studentska futsal liga</p>
+                        <p class="text-dp-sec text-[11px] mt-1">Sportski event</p>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /port-grid -->
+    </div>
+</section>
+
+
+<!-- ================================================================
+     KLIJENTI
+================================================================ -->
+<section id="klijenti" class="py-24 lg:py-36 border-t border-dp-border">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10">
+
+        <div class="mb-14">
+            <p class="sec-label mb-5 reveal">04 / Klijenti</p>
+            <h2 class="font-heading font-bold leading-tight mb-5 reveal d1"
+                style="font-size:clamp(2.25rem,5vw,3.75rem);">Naše saradnje</h2>
+            <p class="text-dp-sec max-w-lg text-[0.9375rem] leading-relaxed reveal d2">
+                Ponosni smo na saradnje sa sportskim organizacijama i brendovima koji dijele
+                našu strast prema vizuelnoj izvrsnosti.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+            <div class="client-item reveal">KMF Titograd</div>
+            <div class="client-item reveal d1">Meridian Biznis Liga</div>
+            <div class="client-item reveal d2">Studentska Futsal Liga</div>
+            <div class="client-item reveal d3">Studentska Košarkaška Liga</div>
+            <div class="client-item reveal">Studentska Odbojkaška Liga</div>
+            <div class="client-item reveal d1">Opštinska Futsal Liga</div>
+            <div class="client-item reveal d2">Sport Pub</div>
+            <div class="client-item reveal d3">Backstage.global</div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================================================================
+     KONTAKT
+================================================================ -->
+<section id="kontakt" class="py-24 lg:py-36 border-t border-dp-border">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10">
+        <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+
+            <!-- Left: copy + contact details -->
+            <div>
+                <p class="sec-label mb-5 reveal">05 / Kontakt</p>
+                <h2 class="font-heading font-bold leading-tight mb-6 reveal d1"
+                    style="font-size:clamp(2.25rem,5vw,3.75rem);">
+                    Počnimo<br>nešto dobro.
+                </h2>
+                <p class="text-dp-sec max-w-md text-[0.9375rem] leading-relaxed mb-10 reveal d2">
+                    Imate projekat koji traži snažan vizualni identitet? Kontaktirajte nas —
+                    odgovorićemo brzo i sa zadovoljstvom razgovaramo o vašim idejama.
+                </p>
+
+                <div class="reveal d3">
+                    <a href="mailto:dpdigital.me@gmail.com" class="ctc-link">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                            <rect x="1.5" y="3.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M1.5 6.5l7.5 5 7.5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                        </svg>
+                        dpdigital.me@gmail.com
+                    </a>
+                    <a href="tel:+38267126612" class="ctc-link">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                            <path d="M3.5 3.5a1.5 1.5 0 011.5-1.5h1.5L8 5.5 6.5 7a9 9 0 004.5 4.5l1.5-1.5 3.5 1.5v1.5a1.5 1.5 0 01-1.5 1.5C6 14.5 3.5 8 3.5 4v-.5z"
+                                  stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Deni Popović &nbsp;—&nbsp; +382 67 126 612
+                    </a>
+                    <a href="tel:+38269018201" class="ctc-link">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                            <path d="M3.5 3.5a1.5 1.5 0 011.5-1.5h1.5L8 5.5 6.5 7a9 9 0 004.5 4.5l1.5-1.5 3.5 1.5v1.5a1.5 1.5 0 01-1.5 1.5C6 14.5 3.5 8 3.5 4v-.5z"
+                                  stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Danilo Pejanović &nbsp;—&nbsp; +382 69 018 201
+                    </a>
+                    <div class="ctc-link opacity-40 cursor-default" title="Linkovi dolaze uskoro">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                            <rect x="1.5" y="1.5" width="15" height="15" rx="4" stroke="currentColor" stroke-width="1.4"/>
+                            <circle cx="9" cy="9" r="3.5" stroke="currentColor" stroke-width="1.4"/>
+                            <circle cx="14" cy="4" r="1" fill="currentColor"/>
+                        </svg>
+                        Instagram &amp; Facebook — uskoro
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: contact form -->
+            <div class="bg-dp-card border border-dp-border p-8 lg:p-10 reveal d2">
+                <h3 class="font-heading font-semibold text-white text-[1.2rem] mb-8">Pošaljite upit</h3>
+
+                <form id="cform" novalidate class="space-y-5">
+                    <div>
+                        <label for="cf-name" class="block text-[11px] uppercase tracking-widest text-dp-sec mb-2">
+                            Ime i prezime <span class="text-dp-muted" aria-label="obavezno">*</span>
+                        </label>
+                        <input type="text" id="cf-name" name="name" required autocomplete="name"
+                               class="form-field" placeholder="Vaše ime">
+                        <p class="text-red-500 text-xs mt-1 hidden" id="err-name" role="alert">Ovo polje je obavezno.</p>
+                    </div>
+                    <div>
+                        <label for="cf-email" class="block text-[11px] uppercase tracking-widest text-dp-sec mb-2">
+                            Email <span class="text-dp-muted" aria-label="obavezno">*</span>
+                        </label>
+                        <input type="email" id="cf-email" name="email" required autocomplete="email"
+                               class="form-field" placeholder="vasa@adresa.com">
+                        <p class="text-red-500 text-xs mt-1 hidden" id="err-email" role="alert">Unesite ispravnu email adresu.</p>
+                    </div>
+                    <div>
+                        <label for="cf-svc" class="block text-[11px] uppercase tracking-widest text-dp-sec mb-2">Usluga</label>
+                        <select id="cf-svc" name="service" class="form-field">
+                            <option value="">Izaberite uslugu</option>
+                            <option value="vizuali">Vizuali za sport</option>
+                            <option value="logo">Brending i logotipi</option>
+                            <option value="dresovi">Dizajn dresova</option>
+                            <option value="social">Social media content</option>
+                            <option value="web">Web dizajn</option>
+                            <option value="ostalo">Ostalo</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="cf-msg" class="block text-[11px] uppercase tracking-widest text-dp-sec mb-2">
+                            Poruka <span class="text-dp-muted" aria-label="obavezno">*</span>
+                        </label>
+                        <textarea id="cf-msg" name="message" rows="4" required
+                                  class="form-field resize-none" placeholder="Opišite vaš projekat..."></textarea>
+                        <p class="text-red-500 text-xs mt-1 hidden" id="err-msg" role="alert">Molimo unesite poruku.</p>
+                    </div>
+                    <button type="submit" id="cf-submit" class="btn-pri w-full justify-center mt-2">
+                        <span id="cf-submit-txt">Pošaljite poruku</span>
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                            <path d="M2 7h10M7.5 3l4.5 4-4.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Success state -->
+                <div id="form-ok" class="hidden text-center py-10">
+                    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" class="mx-auto mb-5" aria-hidden="true">
+                        <circle cx="22" cy="22" r="20" stroke="#f5f5f5" stroke-width="1.4"/>
+                        <path d="M13 22l7 7 11-14" stroke="#f5f5f5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p class="font-heading font-semibold text-white text-xl">Hvala vam!</p>
+                    <p class="text-dp-sec text-sm mt-2">Vaša poruka je primljena. Javićemo vam se uskoro.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="border-t border-dp-border py-10">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10
+                flex flex-col sm:flex-row items-center justify-between gap-5">
+
+        <div class="flex items-center gap-3">
+            <img src="images/DP DIGITAL.png" alt="DP Digital" class="h-8 w-auto opacity-60">
+            <span class="text-dp-muted text-[13px]">
+                &copy; <span id="fyear"></span> DP Digital. Sva prava zadržana.
+            </span>
+        </div>
+
+        <nav class="flex items-center gap-6" aria-label="Footer navigacija">
+            <a href="#o-nama"   class="text-dp-muted hover:text-white transition-colors text-[11px] uppercase tracking-widest">O nama</a>
+            <a href="#radovi"   class="text-dp-muted hover:text-white transition-colors text-[11px] uppercase tracking-widest">Radovi</a>
+            <a href="#kontakt"  class="text-dp-muted hover:text-white transition-colors text-[11px] uppercase tracking-widest">Kontakt</a>
+        </nav>
+    </div>
+</footer>
+
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+/* --- Footer year --- */
+document.getElementById('fyear').textContent = new Date().getFullYear();
+
+/* --- Header scroll state --- */
+const hdr = document.getElementById('header');
+window.addEventListener('scroll', () => {
+    hdr.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* --- Mobile menu --- */
+const hamburger  = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+const hb1 = document.getElementById('hb1');
+const hb2 = document.getElementById('hb2');
+const hb3 = document.getElementById('hb3');
+let menuOpen = false;
+
+function closeMobileMenu() {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hb1.style.transform = ''; hb1.style.marginTop = '';
+    hb2.style.opacity  = '';
+    hb3.style.width    = '24px';
+}
+
+hamburger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    hamburger.setAttribute('aria-expanded', String(menuOpen));
+    if (menuOpen) {
+        hb1.style.transform = 'rotate(45deg)'; hb1.style.marginTop = '6px';
+        hb2.style.opacity   = '0';
+        hb3.style.transform = 'rotate(-45deg)'; hb3.style.marginTop = '-13px'; hb3.style.width = '24px';
+    } else {
+        hb1.style.transform = ''; hb1.style.marginTop = '';
+        hb2.style.opacity   = '';
+        hb3.style.transform = ''; hb3.style.marginTop = ''; hb3.style.width = '16px';
+    }
+});
+
+/* --- Scroll reveal --- */
+const revealEls = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealEls.forEach(el => ro.observe(el));
+
+/* --- Portfolio filter --- */
+const filterBtns  = document.querySelectorAll('.filter-btn');
+const portItems   = document.querySelectorAll('.port-item');
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const f = btn.dataset.filter;
+        portItems.forEach(item => {
+            const show = f === 'all' || item.dataset.cat === f;
+            if (show) {
+                item.style.display = '';
+                item.classList.remove('visible');
+                requestAnimationFrame(() => requestAnimationFrame(() => item.classList.add('visible')));
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+});
+
+/* --- Contact form (frontend-only demo validation) --- */
+const cform = document.getElementById('cform');
+const formOk = document.getElementById('form-ok');
+
+function showErr(id, show) {
+    document.getElementById(id).classList.toggle('hidden', !show);
+}
+
+cform.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name    = document.getElementById('cf-name').value.trim();
+    const email   = document.getElementById('cf-email').value.trim();
+    const msg     = document.getElementById('cf-msg').value.trim();
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    let valid = true;
+    if (!name)          { showErr('err-name',  true);  valid = false; } else { showErr('err-name',  false); }
+    if (!emailRe.test(email)) { showErr('err-email', true);  valid = false; } else { showErr('err-email', false); }
+    if (!msg)           { showErr('err-msg',   true);  valid = false; } else { showErr('err-msg',   false); }
+
+    if (!valid) { document.querySelector('.text-red-500:not(.hidden)')?.focus(); return; }
+
+    const btn = document.getElementById('cf-submit');
+    const txt = document.getElementById('cf-submit-txt');
+    btn.disabled = true;
+    txt.textContent = 'Šalje se…';
+
+    /* Simulate send — replace with a real backend/formspree/emailjs call */
+    setTimeout(() => {
+        cform.style.display = 'none';
+        formOk.classList.remove('hidden');
+    }, 900);
+});
+</script>
+
+</body>
+</html>

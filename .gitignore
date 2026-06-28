@@ -1,0 +1,11 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local dev server config
+.claude/
+
+# Editor
+.vscode/
+*.code-workspace
